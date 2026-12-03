@@ -48,6 +48,7 @@ const MAP = {
   "healeat":               { f: "HealEat.png" },
   "ilque":                 { f: "ilque/ilque-thumb.png", cover: true, lineSrc: "ilque/ilque-logo-src.png" },
   "marvis":                { f: "marvis/marvis-mj.svg", cover: true, crop: 0.8 },
+  "r-a-glance":            { f: "r-a-glance.png", cover: true, lineSrc: "r-a-glance-line.png", crop: 0.9, lineScale: 0.82 },
   "sogonzip":              { f: "sogon-logo-mark.svg" },
   "tapioca":               { f: "TAPIoca .png" },
   "tapioca-ver2":          { f: "Tapioca_ver2-icon.png" },
