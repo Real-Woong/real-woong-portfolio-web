@@ -170,20 +170,25 @@ test("status and fix badges agree between markup and modal", () => {
     assert.ok(META[slug], `${slug} is missing a META entry`);
   }
 
-  // Each card renders its status label, and a Fixed badge only when count > 0.
-  for (const [slug, [, labelI18n, fixed]] of Object.entries(META)) {
-    const label = labelI18n.ko;
-    const card = body.match(
-      new RegExp(`<article class="a-item reveal" data-project="${slug}"[\\s\\S]*?</article>`),
-    );
-    if (!card) continue;
-    assert.match(card[0], new RegExp(label), `${slug} card missing status "${label}"`);
-    assert.equal(
-      /badge fixed/.test(card[0]),
-      fixed > 0,
-      `${slug} card Fixed badge does not match count ${fixed}`,
-    );
+  // Every card, featured or not, shows exactly the status and count META holds.
+  const cards = [...body.matchAll(/<article class="a-item[^>]*data-project="([^"]+)"[\s\S]*?<\/article>/g)];
+  assert.equal(cards.length, Object.keys(META).length, "one archive card per project");
+  for (const [card, slug] of cards) {
+    const [kind, label, fixed] = META[slug];
+    assert.ok(card.includes(`<span class="badge ${kind}">${label.ko}</span>`), `${slug} card status is not "${label.ko}"`);
+    const shown = card.match(/Fixed &times;(\d+)/);
+    assert.equal(shown ? Number(shown[1]) : 0, fixed, `${slug} card Fixed count does not match`);
   }
+
+  const rows = [...body.matchAll(/<div class="ledger-row" data-project="([^"]+)">[\s\S]*?<\/div>/g)];
+  assert.ok(rows.length, "no selected-work rows found");
+  for (const [row, slug] of rows) {
+    if (row.includes('class="state win"')) continue;
+    assert.ok(row.includes(`>${META[slug][1].ko}</span>`), `${slug} row status is stale`);
+  }
+
+  const live = Object.values(META).filter(([kind]) => kind === "live").length;
+  assert.match(body, new RegExp(`data-live-total>${live}<`), "live project figure is stale");
 });
 
 test("the archive opens on a subset and can be expanded", () => {
@@ -347,4 +352,14 @@ test("every project has a framed logo and a reel line icon on disk", () => {
   const slugs = readdirSync("content/projects").filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
   const missing = slugs.flatMap((s) => ["icon.png", "icon-line.png"].map((f) => `public/projects/${s}/${f}`)).filter((p) => !existsSync(p));
   assert.deepEqual(missing, [], `run node scripts/build-icons.mjs; missing:\n  ${missing.join("\n  ")}`);
+});
+
+test("the TAPIoca test count matches its own write-up", () => {
+  // The headline said 396 (the 09-04 run) while the log below it said 455.
+  const source = readFileSync("content/projects/tapioca.json", "utf8");
+  const count = source.match(/(\d+)개 테스트 통과/)?.[1];
+  assert.ok(count, "write-up no longer states a passing test count");
+  assert.match(body, new RegExp(`${count}</b><span>TAPIoca 자동 테스트`));
+  assert.ok(body.includes(`자동 테스트 ${count}개`), "process section is stale");
+  assert.ok(resume.includes(`${count}개 통과`), "resume is stale");
 });
