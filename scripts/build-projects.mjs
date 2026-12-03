@@ -1,6 +1,6 @@
 /**
  * content/projects/*.json  ->  the PROJECTS and META blocks in
- * public/portfolio.html.
+ * public/portfolio.html, plus the status and fix badges in its static markup.
  *
  * The page ships as one self-contained document (the worker inlines it at
  * build time), so generated data is written *into* the HTML between markers
@@ -151,6 +151,42 @@ function withFixTotal(source, total, where) {
   return next;
 }
 
+/**
+ * The archive cards, the selected-work rows and the "live projects" figure are
+ * static markup, so META never reached them: TAPIoca's card read ×10 while its
+ * log documented 21, and two paused projects still read as live. Rewrite them
+ * from the same META. Awards are not project status, so they are kept as typed.
+ */
+function withCardStatus(source, meta) {
+  const lookup = (slug) => {
+    if (!meta[slug]) throw new Error(`${HTML}: no content/projects entry for "${slug}"`);
+    return meta[slug];
+  };
+  let cards = 0;
+  let next = source.replace(/<article class="a-item[^>]*data-project="([^"]+)"[\s\S]*?<\/article>/g, (card, slug) => {
+    const [kind, label, fixed] = lookup(slug);
+    return card.replace(/<span class="badges">.*<\/span>/, (old) => {
+      cards += 1;
+      const awards = old.match(/<span class="badge award">[^<]*<\/span>/g) ?? [];
+      const fix = fixed ? `<span class="badge fixed">Fixed &times;${fixed}</span>` : "";
+      return `<span class="badges"><span class="badge ${kind}">${label.ko}</span>${awards.join("")}${fix}</span>`;
+    });
+  });
+  if (cards !== Object.keys(meta).length) {
+    throw new Error(`${HTML}: wrote badges on ${cards} cards for ${Object.keys(meta).length} projects`);
+  }
+  next = next.replace(/<div class="ledger-row" data-project="([^"]+)">[\s\S]*?<\/div>/g, (row, slug) => {
+    const [kind, label] = lookup(slug);
+    // A "win" cell shows an award in place of the status.
+    return row.replace(/<span class="state (?!win")[^"]*">[^<]*<\/span>/, () =>
+      `<span class="state ${kind === "live" ? "live" : ""}">${label.ko}</span>`);
+  });
+  const live = Object.values(meta).filter(([kind]) => kind === "live").length;
+  const marker = /(data-live-total[^>]*>)\d+(<)/;
+  if (!marker.test(next)) throw new Error(`${HTML}: no data-live-total marker`);
+  return next.replace(marker, (_, open, close) => `${open}${live}${close}`);
+}
+
 const docs = load();
 const PROJECTS = Object.fromEntries(docs.map((d) => [d.slug, buildProject(d)]));
 const META = Object.fromEntries(
@@ -173,6 +209,7 @@ next = replaceRegion(
 
 const fixTotal = Object.values(META).reduce((n, meta) => n + meta[2], 0);
 next = withFixTotal(next, fixTotal, HTML);
+next = withCardStatus(next, META);
 const resume = readFileSync(RESUME, "utf8");
 const nextResume = withFixTotal(resume, fixTotal, RESUME);
 
