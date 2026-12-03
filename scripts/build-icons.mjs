@@ -53,6 +53,7 @@ const MAP = {
   "tapioca-ver2":          { f: "Tapioca_ver2-icon.png" },
   "textro":                { f: "Textro.png" },
   "unimade":               { f: "UNI-MADE.png" },
+  "wolgeupseorap":         { f: "wolgeupseorap/color.svg" },
   "yonsei-korea-exchange": { f: "yonsei-korea-exchange_logo.webp", cover: true, crop: 0.95, lineScale: 0.6 },
 };
 
