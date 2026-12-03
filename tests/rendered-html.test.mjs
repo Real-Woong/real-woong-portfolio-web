@@ -132,32 +132,11 @@ test("status colours live in tokens, not in component rules", () => {
   }
 });
 
-test("the intro never blocks reading the page", () => {
-  // The boot sequence is decoration. It must not lock scrolling, and it must
-  // stay short enough that a recruiter is not staring at an animation.
-  assert.equal(
-    /classList\.add\('intro-lock'\)/.test(html),
-    false,
-    "intro must not lock scrolling",
-  );
-  assert.equal(html.includes("html.intro-lock"), false, "dead intro-lock styles");
-
-  const skips = html.match(/var SKIP_EVENTS = \[([^\]]*)\]/);
-  assert.ok(skips, "intro skip events not found");
-  for (const evt of ["wheel", "touchmove", "scroll"]) {
-    assert.match(skips[1], new RegExp(`'${evt}'`), `scrolling must skip the intro (${evt})`);
-  }
-
-  // Rough upper bound on the scripted sequence, recomputed from the source.
-  const lines = html.match(/var lines = \[([\s\S]*?)\];/);
-  assert.ok(lines, "intro lines not found");
-  const chars = [...lines[1].matchAll(/'([^']*)'/g)]
-    .reduce((n, m) => n + m[1].length + 3, 0); // +2 prompt, +1 trailing step
-  const perChar = Number(html.match(/timers\.push\(setTimeout\(typeStep, (\d+)\)\);\n\s*} else if/)[1]);
-  const fixed = [...html.matchAll(/timers\.push\(setTimeout\((?:showMark|sweepAndClose|function\(\)\{ finish\(false\); \}), (\d+)\)\)/g)]
-    .reduce((n, m) => n + Number(m[1]), 0);
-  const total = chars * perChar + fixed;
-  assert.ok(total < 1600, `intro runs ~${total}ms; keep it under 1600ms`);
+test("nothing delays the first read", () => {
+  // A recruiter saw only the typing intro three seconds in, and the count-up
+  // showed wrong figures mid-animation. Both were removed on purpose.
+  assert.equal(html.includes('id="intro"'), false, "intro curtain is back");
+  assert.equal(html.includes("function count("), false, "count-up is back");
 });
 
 test("inline scripts parse", () => {

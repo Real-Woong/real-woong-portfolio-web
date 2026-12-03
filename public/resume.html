@@ -87,6 +87,7 @@
     <h1>김진웅 <small>Kim JinWoong — Software Engineer</small></h1>
     <div class="contact">
       <a href="mailto:jinung344@gmail.com">jinung344@gmail.com</a><br>
+      <a href="https://real-woong-portfolio-web.jinung344.workers.dev/">real-woong-portfolio-web.jinung344.workers.dev</a><br>
       <a href="https://github.com/Real-Woong">github.com/Real-Woong</a><br>
       <a href="https://www.youtube.com/@%EA%B9%83%EC%9B%83%EA%B9%83%EC%9B%83">youtube.com/@깃웃깃웃</a> · <a href="https://www.instagram.com/r_a_glance/">instagram.com/r_a_glance</a><br>
       Seoul, South Korea
@@ -94,10 +95,9 @@
   </header>
 
   <p class="summary">
-    연세대학교 컴퓨터과학과 재학 중이며 현재 사회복무요원으로 복무 중입니다(<b>2026년 12월 소집해제 예정</b>).
-    Sui/Move 스마트 컨트랙트부터 Cloudflare Workers 기반 풀스택, AI 에이전트까지 직접 설계·배포하고,
-    <b>6개 서비스를 실제로 배포·운영</b>하고 있습니다. 만드는 것보다 <b>운영 중에 드러난 결함을 원인까지 밝혀 고치는 일</b>에
-    시간을 더 씁니다. 지금까지 문서화한 장애 수정은 <span data-fix-total>42</span>건입니다.
+    연세대학교 컴퓨터과학과 재학, 사회복무요원 복무 중(<b>2026년 12월 소집해제 예정</b>)이며 12월 말부터 합류할 수 있습니다.
+    Sui/Move 컨트랙트, Cloudflare Workers 기반 풀스택, AI 에이전트를 만들고 운영합니다.
+    운영 중에 드러난 결함을 원인까지 밝혀 고치며, 지금까지 문서화한 장애 수정은 <span data-fix-total>42</span>건입니다.
   </p>
 
   <h2>Selected Projects</h2>
@@ -106,28 +106,13 @@
     <div class="when">2026 —<br>운영 중</div>
     <div class="what">
       <strong>THE ZONE AGORA</strong>
-      <div class="meta">Sui 위임형 투자 Vault · 팀(블록블록) · 컨트랙트 + 풀스택</div>
+      <div class="meta">Sui 위임형 투자 Vault · 팀(블록블록) · Sui Contract 파트</div>
       <ul>
-        <li>owner / AgoraAgent / Signal Provider <b>권한을 온체인에서 분리</b>해, Agent 서버 키가 탈취돼도 임의 출금이 불가능하도록 설계</li>
-        <li>초기 마켓플레이스 구조에서 “사용자가 미검증 전략에 직접 노출된다”는 결함을 발견하고 <b>위임형 구조로 전면 재설계</b></li>
-        <li>HTTP 402 기반 x402 결제 계층 구현 — challenge·영수증·replay 검증, <b>37/37 테스트 통과</b></li>
-        <li>DeepBook v3 Testnet publish와 BUY·SELL E2E, <b>Move 70/70 테스트</b>를 통과하고 2026년 8월 웹 서비스 런칭. 체결 수수료와 DEEP 수수료 가드를 <b>모듈 상수로 고정</b>해 Agent·Owner 모두 변경 불가</li>
-        <li><b>2026 BlockThon Seoul Demo Day 3위</b> — 온라인 예선을 거쳐 Demo Day에 오른 9팀 중 3위</li>
+        <li>자동매매 Agent의 서버 키가 탈취돼도 임의 출금이 불가능하도록 owner / AgoraAgent / Signal Provider 권한을 온체인에서 분리</li>
+        <li>DeepBook v3 Testnet BUY·SELL E2E, x402 결제 계층 구현(37/37 테스트), Move 70/70 테스트 통과 후 2026년 8월 웹 서비스 런칭</li>
+        <li><b>2026 BlockThon Seoul Demo Day 3위</b> (진출 9팀)</li>
       </ul>
-      <div class="stack">Sui Move · DeepBook v3 · x402 · GraphQL · Next.js · <a href="https://thezonebio.com/agora">thezonebio.com/agora</a></div>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="when">2025 —<br>운영 중</div>
-    <div class="what">
-      <strong>BubbleBreak</strong>
-      <div class="meta">오프라인 아이스브레이킹 웹 서비스 · 단독 · 실사용 데모 운영</div>
-      <ul>
-        <li>비로그인 방 코드 입장 + HttpOnly·Secure·SameSite 쿠키 세션으로 인증 없이 참가자 권한 구분</li>
-        <li><b>장애 4건 수정:</b> 전 요청마다 돌던 방 정리 쿼리를 Cron Trigger로 분리 / Pages·Worker 분리 배포를 몰라 발생한 프로덕션 중단 / SameSite 쿠키 호스트 불일치 / useCallback 의존성 실수로 인한 무한 재요청 루프</li>
-      </ul>
-      <div class="stack">React · TypeScript · Cloudflare Workers · D1 · Cron Triggers</div>
+      <div class="stack">Sui Move · DeepBook v3 · x402 · GraphQL · <a href="https://thezonebio.com/agora">thezonebio.com/agora</a></div>
     </div>
   </div>
 
@@ -135,13 +120,11 @@
     <div class="when">2026 —<br>운영 중</div>
     <div class="what">
       <strong>TAPIoca</strong>
-      <div class="meta">거시·뉴스·추세·변동성을 통합한 ETF 투자 AI 에이전트 · 단독</div>
+      <div class="meta">미국 ETF 자동매매 에이전트 · 단독</div>
       <ul>
-        <li>신호 층 넷을 20년 실데이터로 각각 검증해 <b>그중 셋을 배분에서 제외</b>. 미래 데이터 누수를 막기 위해 FRED 개정 이력(vintage)으로 그날 알 수 있던 값만 사용</li>
-        <li>alpha를 의도한 비용과 결함으로 분해해 <b>마이너스 alpha의 80%가 결함</b>임을 규명, 원인 규칙을 끄자 회전율 21배 감소. 자동 손절이 낙폭을 29.8%→51.6%로 키운다는 것도 재측정으로 발견해 경고로 전환</li>
-        <li>실주문 실행 계층 구축 후 소액 확인 주문으로 <b>테스트 314개가 못 잡은 영구 정지 버그</b>를 발견·수정. 외부 런타임 패키지 0개, 자동 테스트 396개 통과</li>
-        <li>Oracle Cloud systemd 타이머로 15분 주기 24시간 상시 운영. <b>2026년 9월 1일 실제 돈으로 전환</b>(원금 10만 원·1회 주문 $6.7·일일 매수 $13.4·총 손실 $6.7 한도)하고, 전환 후 나흘 동안 <b>실거래 모드에서만 닿는 결함 4건</b>을 찾아 수정 — 사전 점검 4건이 모두 통과한 뒤였음</li>
-        <li>9월 30일 <b>지속 여부 판정 기준을 결과를 보기 전에 문서에 고정</b>(대사 멈춤 2일·계획 없는 주문 1건·보고서 미확인 5거래일). 손익은 판정 기준에 넣지 않음</li>
+        <li>신호 층 넷을 20년 실데이터로 각각 검증해 효과가 확인되지 않은 셋을 배분에서 제외</li>
+        <li><b>테스트 314개가 못 잡은 영구 정지 버그</b>를 실계좌 소액 주문으로 발견·수정 (현재 자동 테스트 396개)</li>
+        <li>2026년 9월 소액 실거래로 전환, Oracle Cloud에서 15분 주기 상시 운영</li>
       </ul>
       <div class="stack">Node.js · Toss Open API · FRED · systemd · Oracle Cloud</div>
     </div>
@@ -151,41 +134,37 @@
     <div class="when">2025 —<br>운영 중</div>
     <div class="what">
       <strong>Marvis</strong>
-      <div class="meta">Telegram + Gemini 개인 AI 비서 · 단독 · 24/7 운영</div>
+      <div class="meta">개인 AI 비서 · 단독 · Mac mini 24시간 운영</div>
       <ul>
-        <li>알림 스레드와 메시지 핸들러가 같은 JSON을 동시에 쓰며 발생한 <b>lost update를 RLock + 임시파일→원자적 rename</b>으로 해결</li>
-        <li>개인 데이터 파일이 보호 없이 버전 관리에 올라간 것을 git 히스토리에서 완전 제거</li>
+        <li>텔레그램 메시지와 Siri 웹훅을 단일 경로에서 판단해 SQLite에 저장하고, 필요할 때 Gemini로 답변 생성</li>
+        <li>여러 경로가 JSON 파일을 동시에 갱신하던 구조를 SQLite와 단일 처리 경로로 교체해 저장 일관성 확보</li>
       </ul>
-      <div class="stack">Python · Google Gemini · Telegram Bot API · Oracle Cloud</div>
+      <div class="stack">Telegram Bot API · Siri · SQLite · Google Gemini</div>
     </div>
   </div>
 
   <div class="row">
-    <div class="when">2026 —<br>운영 중</div>
+    <div class="when">2026<br>개발 보류</div>
     <div class="what">
       <strong>Sogon.zip</strong>
       <div class="meta">관계 기반 프라이빗 아카이브 · 단독</div>
       <ul>
-        <li><b>장애 5건 수정:</b> 관계 해제 시 공유 방 삭제가 계정까지 CASCADE로 지우던 데이터 손실 버그 / 열린 파일이 상대에게 도달하지 않던 전달 누락 / Pages SPA fallback이 없는 API 경로에 200을 반환하던 인증 우회 위험 / 화면·서버에 흩어져 있던 예약 규칙 / 지오해시 경계 건너편 장소 누락</li>
-        <li>공개 전 가시성·작성자 권한·<b>열린 파일의 도달</b>까지 프라이버시 규칙을 <b>회귀 테스트 233개</b>로 고정하고, 권한 방향이 반대인 작성자용·수신자용 엔드포인트를 물리적으로 분리</li>
-        <li>장소 데이터 1,365건을 적재하고 두 사람의 기본 코스 접점에서 하루 시간 골격을 생성. 알레르기·영업시간·예산 같은 필수 조건은 규칙 기반 필터가 판정하고 LLM은 태그·설명 문구 생성에만 사용</li>
+        <li>관계 해제 시 계정까지 지워지던 CASCADE 데이터 손실 버그 등 장애 5건 수정</li>
+        <li>프라이버시 규칙(가시성·작성자 권한·열린 파일 전달)을 회귀 테스트 233개로 고정</li>
       </ul>
-      <div class="stack">React · Cloudflare Pages Functions · D1 · Cron Worker · PBKDF2-SHA256 · Expo</div>
+      <div class="stack">React · Cloudflare Pages Functions · D1 · Expo</div>
     </div>
   </div>
 
   <div class="row">
-    <div class="when">2026 —<br>운영 중</div>
+    <div class="when">2026</div>
     <div class="what">
-      <strong>BlockThon 2026 Landing Page</strong>
-      <div class="meta">2026 BlockThon 공식 랜딩페이지 · 실제 참가 신청 창구로 운영 중 · 기획·디자인·프런트엔드·배포 전 과정 주도</div>
+      <strong>BlockThon 2026 공식 랜딩페이지</strong>
+      <div class="meta">실제 참가 신청 창구 · 기획·디자인·프런트엔드·배포 주도</div>
       <ul>
-        <li><b>데모가 아니라 실제 운영 중인 행사 사이트</b> — 참가 신청이 이 페이지를 통해 들어오고, 사용된 공식 로고는 전부 사용 허락을 받은 자산이며 Sui 측에서도 페이지를 확인. 행사 콘셉트·디자인 시스템·정보 구조·프런트엔드 아키텍처를 <b>직접 정하고 구현</b>. AI는 구현 가속에만 쓰고 컴포넌트 구조·동작 조건·검수 기준은 직접 결정해 생성된 코드를 반복 검수</li>
-        <li>이미지 형태를 <b>픽셀 데이터 상수로 변환해 코드에서 조합·렌더링</b>하는 인터랙티브 픽셀아트 시스템 설계(로고 락업 160×28·96×17, 전체 마크 128×100). 정적 export라 런타임 비동기 디코딩 대신 트레이스 결과를 상수로 커밋</li>
-        <li>확정 정보만 공개하는 <b>콘텐츠 단일 소스 구조</b> — 값을 비우면 섹션·내비게이션·섹션 번호가 함께 사라져, 공식 페이지에 미확정 정보가 확정처럼 노출될 수 없음</li>
-        <li>Next.js static export → S3 업로드 → CloudFront 서빙, <b>AWS에서 도메인을 구매</b>해 DNS·HTTPS 연결까지 수행. 배포 직후 전체 403을 <b>CloudFront Origin Path와 S3 객체 경로 불일치</b>로 추적해 수정하고 캐시 무효화. 이와 <b>별개로</b> 배포에 남아 있던 2008 계열 구형 TLS 보안 정책을 <b>TLSv1.2_2021</b>로 교체</li>
+        <li>Next.js 정적 빌드를 S3·CloudFront로 배포. 배포 직후 전체 403의 원인(Origin Path 불일치)을 추적해 해결</li>
       </ul>
-      <div class="stack">Next.js · React · TypeScript · CSS Modules · Static Export · Amazon S3 · CloudFront · <a href="https://blockthon.com">blockthon.com</a> · <a href="https://youtu.be/yD2PqwZUFnc">구현 영상</a></div>
+      <div class="stack">Next.js · TypeScript · Amazon S3 · CloudFront · <a href="https://blockthon.com">blockthon.com</a> · <a href="https://youtu.be/yD2PqwZUFnc">구현 영상</a></div>
     </div>
   </div>
 
@@ -195,7 +174,7 @@
       <strong>CryptoFunding</strong>
       <div class="meta">Sui 크라우드펀딩 플랫폼 · 팀 · 풀스택(FE/BE/Contract)</div>
       <ul>
-        <li>Move 컨트랙트부터 Express API, AWS EC2/RDS 배포까지 End-to-End 담당. Testnet 실지갑 후원 트랜잭션 성공</li>
+        <li>Move 컨트랙트부터 Express API, AWS EC2/RDS 배포까지 담당. Testnet 실지갑 후원 트랜잭션 성공</li>
       </ul>
       <div class="stack">Sui Move · React · Node.js · Prisma · PostgreSQL · AWS</div>
     </div>
@@ -259,7 +238,7 @@
 
   <footer>
     <span>전체 프로젝트 기록과 각 장애의 상세 내용은 포트폴리오에서 확인할 수 있습니다.</span>
-    <span>github.com/Real-Woong</span>
+    <span><a href="https://real-woong-portfolio-web.jinung344.workers.dev/">real-woong-portfolio-web.jinung344.workers.dev</a></span>
   </footer>
 
 </div>
