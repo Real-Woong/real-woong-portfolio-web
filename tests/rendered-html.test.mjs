@@ -353,3 +353,13 @@ test("every project has a framed logo and a reel line icon on disk", () => {
   const missing = slugs.flatMap((s) => ["icon.png", "icon-line.png"].map((f) => `public/projects/${s}/${f}`)).filter((p) => !existsSync(p));
   assert.deepEqual(missing, [], `run node scripts/build-icons.mjs; missing:\n  ${missing.join("\n  ")}`);
 });
+
+test("the TAPIoca test count matches its own write-up", () => {
+  // The headline said 396 (the 09-04 run) while the log below it said 455.
+  const source = readFileSync("content/projects/tapioca.json", "utf8");
+  const count = source.match(/(\d+)개 테스트 통과/)?.[1];
+  assert.ok(count, "write-up no longer states a passing test count");
+  assert.match(body, new RegExp(`${count}</b><span>TAPIoca 자동 테스트`));
+  assert.ok(body.includes(`자동 테스트 ${count}개`), "process section is stale");
+  assert.ok(resume.includes(`${count}개 통과`), "resume is stale");
+});
